@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "baseline": "installed-web-extension-source",
+  "entries": [
+    {
+      "sourceModule": "gateway-web.js",
+      "sourceSha256": "5637fd8a5f5af6720c1a62e8c175c236a13434c01b91ec85d597207382095c60",
+      "target": "adapter/gateway-web.mjs",
+      "selection": "self-contained web extension only; no host runtime/index/core/provider sources",
+      "ownership": "Owner declares ownership of the independently developed web code.",
+      "changes": "Portable client identity; workspace-only profile schema, request-time metadata validation and guarded transactions; owner/workspace topic filtering. Reject message submission before steering when the injected core explicitly reports draining; this is not a cross-host admission guarantee. Subsequent local changes: async artifact view/export; scoped steering requestId duplicate checks. These checks do not prove durable or cross-process host idempotency. Additional checks reject submission when synchronous host callbacks assert draining before steering or core submit; no atomic admission guarantee. Early precheck rejects an already visible conflicting messageInputs entry before steering/core.submit; it is not an atomic reservation and does not close concurrent-writer races. History display only uses scoped web metadata or a validated read-only host display record. Missing display provenance gets a neutral placeholder; no executor prompt fallback. Explicit owner titles have provenance; unproven legacy revision-zero titles are not exposed or materialized on acknowledgement. Steering acceptance and retry return a scoped identifier-only addition receipt, not the executor input record.",
+      "targetSha256": "3a29a1b33c869b39a1ac5131e353749758ae073e7d2b2f06cd19f463f0c3f062"
+    },
+    {
+      "sourceModule": "gateway-web-files.js",
+      "sourceSha256": "498e8d0de91824557f0842dd3f054e375ed99565cb49af0f5a76642e251aabe4",
+      "target": "adapter/gateway-web-files.mjs",
+      "selection": "self-contained web extension only; no host runtime/index/core/provider sources",
+      "ownership": "Owner declares ownership of the independently developed web code.",
+      "changes": "Re-check contentGuard for tool/native artifact snapshots before automatic export; fail closed. Subsequent local changes: async anonymous atomic publication, quota recheck inside transaction, and explicit unknown outcome with retained artifacts. Bounded reads and compare descriptor metadata before/after; not protection from same-UID ABA or writes after checking.",
+      "targetSha256": "0192afb4d7e9bf8a45836e4acbe22bb61355382e680e29d204a235d6aa3a1a85"
+    },
+    {
+      "sourceModule": "gateway-web-controls.js",
+      "sourceSha256": "3e5b41b06ef3b2c0ef525164aea1f4c190b68b363f4f316c5d9f0c6d03be65ef",
+      "target": "adapter/gateway-web-controls.mjs",
+      "selection": "self-contained web extension only; no host runtime/index/core/provider sources",
+      "ownership": "Owner declares ownership of the independently developed web code.",
+      "changes": "Portable client identity and host-configured display/time zone where applicable.",
+      "targetSha256": "f08f7ad6ea3a01a9e8b8be9eaa6899f8764f084850d0a53ea0628e0b94dcd2c8"
+    },
+    {
+      "sourceModule": "gateway-client.mjs",
+      "sourceSha256": "67a6d9658661801c8890302c94c1925492f5682dc753ebfb310ca5253a87a607",
+      "target": "src/gateway-client.mjs",
+      "selection": "server-side protocol adapter only",
+      "ownership": "Owner declares ownership of the independently developed web code.",
+      "changes": "Reworked as strict profile/feature preflight, complete method allowlists, bounded errors and unknown mutation outcome without replay. Subsequent local changes: bounded unknown file outcomes and canonical loopback origin enforcement. Enforce a single hard deadline over fetch, response reading and cleanup; timed-out writes remain unknown and are not retried. Require the exact application/json media type for Gateway responses. Reject malformed UTF-8 instead of silently replacing invalid bytes. Treat unrecognised mutation error responses as unknown regardless of status.",
+      "targetSha256": "7ae7a701ddc63e50fdf6e45046e83894edc3c73f5781a24eb19b7158095cd97d"
+    }
+  ]
+}
